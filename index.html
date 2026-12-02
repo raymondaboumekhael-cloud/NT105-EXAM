@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كلية اللاهوت المعمدانيّة للعالم العربي — امتحان مادة اللاهوت التدبيري وسفر الرؤيا</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 96px;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.18);
+    }
+
+    .header-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .header-card p {
+      margin: 2px 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-badge.warning {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .q-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tf-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .tf-btn.selected-true {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .tf-btn.selected-false {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .bottom-submit-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 50;
+    }
+
+    .bottom-submit-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .review-item {
+      border-right: 4px solid var(--border);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      border-radius: 10px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .review-item.correct {
+      border-right-color: var(--success);
+    }
+
+    .review-item.wrong {
+      border-right-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .correction-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Exam Top Bar -->
+  <div id="examStickyBar" class="sticky-bar hidden">
+    <div class="progress-text">تمت الإجابة: <span id="answeredCount">0</span> / 100</div>
+    <div id="timerDisplay" class="timer-badge">60:00</div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <h1>كلية اللاهوت المعمدانيّة للعالم العربي</h1>
+      <p>مادة اللاهوت التدبيري وسفر الرؤيا — الامتحان الأخير (NT105)</p>
+      <p style="font-size:0.85rem; margin-top:6px;">100 سؤال (صح أو خطأ) • درجة واحدة لكل سؤال • المدة: 60 دقيقة</p>
+    </div>
+
+    <!-- SCREEN 1: STUDENT START SCREEN -->
+    <div id="startScreen" class="card">
+      <h2 style="margin-top:0; font-size:1.15rem;">بيانات الطالب قبل بدء الامتحان</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">
+        يرجى إدخال الاسم الكامل والرقم الجامعي ثم الضغط على «بدء الامتحان». سيبدأ العد التنازلي لمدة 60 دقيقة فوراً ويُسلَّم الامتحان تلقائياً عند انتهاء الوقت.
+      </p>
+      <label for="studentName">الاسم الكامل للطالب</label>
+      <input type="text" id="studentName" placeholder="أدخل اسمك الثلاثي هنا..." />
+
+      <label for="studentId">الرقم الجامعي / البريد الإلكتروني (اختياري)</label>
+      <input type="text" id="studentId" placeholder="مثال: 2026105" />
+
+      <button class="btn btn-primary" onclick="startExam()">بدء الامتحان الآن (60 دقيقة)</button>
+    </div>
+
+    <!-- SCREEN 2: EXAM QUESTIONS -->
+    <div id="examScreen" class="hidden">
+      <div id="questionsContainer"></div>
+      <div class="bottom-submit-bar">
+        <div class="bottom-submit-inner">
+          <button class="btn btn-success" onclick="confirmSubmit()">تسليم الامتحان وعرض النتيجة والتصحيح</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: STUDENT RESULT & CORRECTION NOTES -->
+    <div id="resultScreen" class="hidden">
+      <div class="score-box">
+        <div id="resultStudentLabel" style="font-size:1rem; opacity:0.95;"></div>
+        <div class="score-big"><span id="finalScore">0</span> / 100</div>
+        <div id="finalPercent" style="font-size:1.05rem; font-weight:600;"></div>
+        <div id="syncStatus" style="font-size:0.85rem; margin-top:8px; opacity:0.9;"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="copyResultSummary()">نسخ ملخص النتيجة</button>
+        <button class="btn btn-outline" onclick="downloadCorrectionReport()">تحميل ملف التصحيح (.txt)</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">مراجعة الإجابات وملاحظات التصحيح الكاملة (100 سؤال)</h3>
+        <div id="reviewContainer"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: TEACHER DASHBOARD (?teacher=1) -->
+    <div id="teacherScreen" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0; font-size:1.15rem;">لوحة متابعة درجات الطلاب (المدرّس)</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">
+          تظهر هنا جميع نتائج الطلاب المسلّمة تلقائياً. يمكنك تصدير الدرجات إلى ملف Excel / CSV أو نسخ رابط الطلاب.
+        </p>
+        <div class="action-row">
+          <button class="btn btn-primary btn-sm" style="width:100%;" onclick="copyStudentLink()">نسخ رابط الامتحان للطلاب</button>
+          <button class="btn btn-success btn-sm" style="width:100%;" onclick="exportGradesCSV()">تصدير الدرجات (CSV / Excel)</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>عدد الطلاب المسلّمين: <span id="subCount">0</span></strong>
+          <button class="btn btn-outline btn-sm" onclick="loadTeacherResults()">تحديث القائمة</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الرقم</th>
+                <th>الدرجة</th>
+                <th>الوقت</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="gradesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { id: 1, q: 'إن تعريف التدبير في اللاهوت التدبيري هو "فترة من الزمن، قد تكون طويلة أو قصيرة، والتي يتعامل فيها الله مع البشر بطريقة مختلفة عن تعامله معهم من قبل"', ans: true, note: '' },
+      { id: 2, q: 'تقسم التدابير إلى 8 مراحل في تاريخ الجنس البشري.', ans: false, note: 'خطأ: تقسم التدابير إلى 7 مراحل في تاريخ الجنس البشري.' },
+      { id: 3, q: 'ينتهي كل تدبير من التدابير بدينونة إلهيّة', ans: true, note: '' },
+      { id: 4, q: 'إن التدبير الأخير هو تدبير الملكوت', ans: true, note: '' },
+      { id: 5, q: 'لقد أعلن الله مخططه وترتيبه للعائلة في تدبير الناموس', ans: false, note: 'خطأ: في تدبير البراءة.' },
+      { id: 6, q: 'لقد كان الخلاص في العهد القديم بالأعمال أما في العهد الجديد فصار الخلاص بالنعمة.', ans: false, note: 'خطأ: الخلاص كان دائماً بالنعمة.' },
+      { id: 7, q: 'لقد اعطى الله في تدبير الناموس الحق للسلطات الأرضية بمعاقبة الأخطاء والجرائم البشريّة.', ans: false, note: 'خطأ: كان هذا في تدبير الحكومات.' },
+      { id: 8, q: 'يبدأ تدبير الوعد بإعلان الله لوصاياه لموسى على جبل سيناء', ans: false, note: 'خطأ: تدبير الوعد بدأ مع وعد الله لإبراهيم.' },
+      { id: 9, q: 'يؤمن اللاهوتيون التدبيريين بأن التاريخ البشري يتّجه نحو تأسيس الملكوت', ans: true, note: '' },
+      { id: 10, q: 'يؤمن لاهوتيو العهد بأن التاريخ البشري يتجه نحو الحالة الأبديّة مع الله في السماء.', ans: true, note: '' },
+      { id: 11, q: 'يؤمن لاهوتيو العهد بعهدين هم عهد الاعمال مع موسى وعهد النعمة مع المسيح', ans: false, note: 'خطأ: عهدين أو ثلاثة عهود (1. عهد الفداء قبل تأسيس العالم؛ 2. عهد الأعمال قبل السقوط؛ 3. عهد النعمة بعد السقوط).' },
+      { id: 12, q: 'إن سفر الرؤيا هو سفر مختوم وغامض لا يستطيع الإنسان أن يفهمه ولكنّه سيكشف لنا بمجيء المسيح', ans: false, note: 'خطأ: سفر الرؤيا سفر معلن ومكشوف للمؤمنين ليفهموه.' },
+      { id: 13, q: 'إن سفر الرؤيا باصحاحاته 6-19 يعلن لنا احداث الضيقة العظيمة العتيدة أن تأتي على العالم.', ans: true, note: '' },
+      { id: 14, q: 'يقسم سفر الرؤيا إلى ثلاثة اقسام رئيسيّة: القسم الأوّل: سبعة اختام؛ القسم الثاني: سبعة ابواق؛ القسم الثالث: سبعة جامات.', ans: false, note: 'خطأ: ثلاثة أقسام: ما رأيت – ما هو كائن – ما هو عتيد أن يكون.' },
+      { id: 15, q: 'ترجع تاريخ كتابة سفر الرؤيا للفترة الأخيرة من حكم دوميتيان الروماني بين عامي 95و96 م.', ans: true, note: '' },
+      { id: 16, q: 'يعني اسم سفر "الرؤيا" باللغة الأصليّة: كشف الغطاء عن مخطط الله المستقبلي', ans: true, note: '' },
+      { id: 17, q: 'لقد كتب الرسول يوحنا سفر الرؤيا عندما كان مسجونا على جزيرة قبرص', ans: false, note: 'خطأ: كان على جزيرة بطمس.' },
+      { id: 18, q: 'لقد كان يوحنا منفيّا على جزيرة بطمس من أجل كلمة الله وشهادة يسوع المسيح', ans: true, note: '' },
+      { id: 19, q: 'المناير الذهبيّة التي رآها يوحنا كانت تشير إلى سبع كنائس', ans: true, note: '' },
+      { id: 20, q: 'إن ملائكة الكنائس في سفر الرؤيا تشير إلى الملائكة المرسلة من السماء لتحرس وتشجع المؤمنين', ans: false, note: 'خطأ: رعاة الكنائس.' },
+      { id: 21, q: 'إن عبارة "ما هو عتيد أن يكون بعد هذا" تشير إلى الضيقة العظيمة والحكم الألفي والأبديّة', ans: true, note: '' },
+      { id: 22, q: 'وصف سفر الرؤيا المسيح بعظمته يسير في وسط الكنائس', ans: true, note: '' },
+      { id: 23, q: 'أرسل المسيح رسالة تحذيريّة لكل كنيسة من الكنائس السبعة', ans: false, note: 'خطأ: سميرنا وفيلادلفيا لم يكن لهما رسائل تحذيريّة.' },
+      { id: 24, q: 'أرسل المسيح وعد لكل كنيسة من الكنائس السبعة', ans: true, note: '' },
+      { id: 25, q: 'إن كنيسة فيلبي هي أحد الكنائس السبع', ans: false, note: 'خطأ: أفسس، سميرنا، برغامس، ثياتيرا، ساردس، فيلادلفيا، لاودكية.' },
+      { id: 26, q: 'إن كنيسة توضاوس هي أحد كنائس سفر الرؤيا', ans: false, note: 'خطأ: أفسس، سميرنا، برغامس، ثياتيرا، ساردس، فيلادلفيا، لاودكية.' },
+      { id: 27, q: 'إن كنيسة ثياتيرا هي أحد كنائس سفر الرؤيا', ans: true, note: '' },
+      { id: 28, q: 'إن كنائس سفر الرؤيا هي كنائس محليّة كانت موجودة في زمن كتابة السفر', ans: true, note: '' },
+      { id: 29, q: 'واجهت الكنائس الأولى بدعة النقولاويين', ans: true, note: '' },
+      { id: 30, q: 'عندما تنحرف الكنيسة عن الحقّ الإلهي يبقى الله أمين تجاهها ويستخدمها رغم ضعفها', ans: false, note: 'خطأ: أزحزح منارتك إن لم تتب.' },
+      { id: 31, q: 'إنّ إحدى علامات محبة الله للمؤمن أنّه يؤدبه عندما يخطأ', ans: true, note: '' },
+      { id: 32, q: 'لم ترد كلمة كنيسة أو عروس المسيح بين الاصحاحات 4-19 في سفر الرؤيا', ans: true, note: '' },
+      { id: 33, q: 'إن توقيت إختطاف الكنيسة هو في منتصف الضيقة العظيمة', ans: false, note: 'خطأ: الاختطاف يحدث في بداية الضيقة العظيمة في الإصحاح الرابع.' },
+      { id: 34, q: 'إن الضيقة العظيمة هي الأسبوع الأخير الذي تنبأ به الرّب لشعب العهد القديم في سفر دانيال', ans: true, note: '' },
+      { id: 35, q: 'إن الشيوخ الأربعة والعشرين يشيرون إلى مفديو العهد القديم (12 سبط) ومفديو العهد الجديد (12 رسول)', ans: true, note: '' },
+      { id: 36, q: 'الإصحاحات 4 و5 من سفر الرؤيا تتضمن وصف لعرش الله العظيم', ans: true, note: '' },
+      { id: 37, q: 'يظهر في الإصحاحات 4و5 من سفر الرؤيا وحدانيّة الله والثالوث المبارك: الآب والأبن والروح القدس', ans: true, note: '' },
+      { id: 38, q: 'الحيوانات الأربعة في الإصحاحات 4و5 من سفر الرؤيا تشير إلى الذبائح الحيوانيّة التي قدمت في العهد القديم للتكفير عن خطايا الشعب', ans: false, note: 'خطأ: هي مخلوقات ملائكيّة.' },
+      { id: 39, q: 'المسيح له الحقّ بأن يفتح السفر ويفكّ ختومه لأنّه ذبح وصنع الفداء للبشر', ans: true, note: '' },
+      { id: 40, q: 'يظهر في الإصحاحات 4و5 إنّ العبادة في السماء هي للآب وحده وأنّ الإبن يعبد الآب مع المؤمنين والملائكة', ans: false, note: 'خطأ: كانت العبادة من كافة المخلوقات للآب وللمسيح.' },
+      { id: 41, q: 'ذكر في سفر الرؤيا عن المسيح أنّه مستحق أن يأخذ "القدرة والغنى والحكمة والقوة والكرامة والمجد والبركة"', ans: true, note: '' },
+      { id: 42, q: 'تبدأ الضيقة العظيمة بفتح الختم الأوّل من الأختام السبعة', ans: true, note: '' },
+      { id: 43, q: 'يبدو المسيح الدجال في بداية الضيقة راكب على فرس ابيض', ans: true, note: '' },
+      { id: 44, q: 'إن الضيقة العظيمة هي فرصة لخلاص اليهود ولن يخلص فيها أحد من الأمم', ans: false, note: 'خطأ: سيخلص أناس من كل قبيلة وأمة وشعب ولسان.' },
+      { id: 45, q: 'اثناء الضيقة العظيمة سوف يتعرض المؤمنين بالمسيح للاضطهاد الدموي', ans: true, note: '' },
+      { id: 46, q: 'خلال الضيقة سوف يختم الله 144 الف من اليهود ويرسلهم ليبشروا بالمسيح في كل انحاء العالم', ans: true, note: '' },
+      { id: 47, q: 'إن الختم السادس من الأختام السبعة هو ختم الـ144000 من اليهود', ans: false, note: 'خطأ: الختم السادس هو ضربة على الأرض، أما ختم الـ144 ألف فهو ختم الحماية الإلهيّة.' },
+      { id: 48, q: 'إن الخلاص في الضيقة العظيمة مبني على امانة المؤمنين واستعدادهم للموت لأجل المسيح', ans: false, note: 'خطأ: المخلّصون في الضيقة هم من غسلوا ثيابهم وبيضوها بدم المسيح.' },
+      { id: 49, q: 'المسيح سوف يعزي ويرعى المؤمنين الذين استشهدوا لأجل اسمه ويمسح دموعهم', ans: true, note: '' },
+      { id: 50, q: 'اثناء الضيقة سوف تتمرّد امّة شعب إسرائيل على المسيح وتضطهد المؤمنين', ans: false, note: 'خطأ: سوف يكون هناك توبة جماعيّة وقبول اليهود للمسيح.' },
+      { id: 51, q: 'البخور في الكتاب المقدّس هو رمز لصلوات القديسين التي تصعد امام الله وتسرّ قلبه', ans: true, note: '' },
+      { id: 52, q: 'الختم السابع بتضمّن الأبواق السبع', ans: true, note: '' },
+      { id: 53, q: 'البوق الخامس يتضمّن الجامات السبع', ans: false, note: 'خطأ: البوق السابع يتضمّن الجامات السبع.' },
+      { id: 54, q: 'تقسم الضيقة العظيمة إلى قسمين تتألف كل منهما من ثلاثة سنوات ونصف', ans: true, note: '' },
+      { id: 55, q: 'في منتصف الضيقة يظهر المسيح الدجال بصورته الشرسة ليسيطر على العالم', ans: true, note: '' },
+      { id: 56, q: 'في منتصف الضيقة سوف يزداد عمل الشيطان في العالم نتيجة سقوطه إلى الأرض', ans: true, note: '' },
+      { id: 57, q: 'في بداية الضيقة سوف يفعل المسيح الدجال سلاما وقتيا في العالم', ans: true, note: '' },
+      { id: 58, q: 'في منتصف الضيقة سوف يثبت المسيح الدجال عهد السلام', ans: false, note: 'خطأ: سوف يكسر المسيح الدجال العهد مع اليهود وينصب نفسه إلهاً في هيكل الله.' },
+      { id: 59, q: 'إن الأغلبيّة البشريّة سوف تتجاوب مع الضربات التي ينزلها الله على العالم بالتوبة والرجوع الى الله', ans: false, note: 'خطأ: الأكثرية سوف تتمرد وترفض الله.' },
+      { id: 60, q: 'يتضمّن اعلان الله عن الضيقة في سفر الرؤيا بعض المشاهد التي تحدث في السماء', ans: true, note: '' },
+      { id: 61, q: 'يعلن الرّب أنّه ستواكب احداث الضيقة العظيمة على الأرض حزن كبير للمؤمنين الذين في السماء', ans: false, note: 'خطأ: المؤمنون في السماء سوف يفرحون لإتمام مخطط الله.' },
+      { id: 62, q: 'إنّ الوحش الأوّل الذي يظهر في سفر الرؤيا هو الزعيم السياسي الذي سيحكم العالم خلال الضيقة', ans: true, note: '' },
+      { id: 63, q: 'إن الوحش الأوّل هو المسيح الدجال', ans: true, note: '' },
+      { id: 64, q: 'إن الوحش الثاني هو القائد العسكري الذي سيساعد المسيح الدجال في حكم العالم', ans: false, note: 'خطأ: إن الوحش الثاني هو الزعيم الديني للوحدة الدينيّة التي ستسود في الضيقة.' },
+      { id: 65, q: 'إنّ هذه الآية موجودة في سفر الرؤيا: "فأخذت السفر الصغير من يد الملاك وأكلته فكان في فمي حلوا كالعسل وبعد ما اكلته صار جوفي مرّا"', ans: true, note: '' },
+      { id: 66, q: 'إن الهيكل اليهودي في أورشليم سوف يكون موجودا خلال الضيقة العظمى', ans: true, note: '' },
+      { id: 67, q: 'سوف يقيم الله شاهدين للكرازة بالحقّ خلال الضيقة وسيؤيدهم الله بقوّات معجزيّة خارقة', ans: true, note: '' },
+      { id: 68, q: 'إن خدمة الشاهدين سوف تمتدّ طيلة فترة الضيقة', ans: false, note: 'خطأ: سوف يُقتلان وبعدها يقيمهما الرّب ويصعدهما للسماء.' },
+      { id: 69, q: 'إن المرأة المتسربلة بالشمس والتي يضطهدها ابليس هي الكنيسة', ans: false, note: 'خطأ: هي الأمّة اليهوديّة التائبة والراجعة للمسيح.' },
+      { id: 70, q: 'سوف يضطهد ابليس المرأة في سفر الرؤيا مستخدما امبراطوريّة المسيح الدجال', ans: true, note: '' },
+      { id: 71, q: 'ميخائيل في سفر الرؤيا هو شخص الرّب يسوع المسيح', ans: false, note: 'خطأ: هو رئيس الملائكة.' },
+      { id: 72, q: 'إن التنين العظيم في سفر الرؤيا هو إبليس', ans: true, note: '' },
+      { id: 73, q: 'يعلن سفر الرؤيا حقيقة أن إبليس كان يشتكي على المؤمنين أمام عرش الله باستمرار', ans: true, note: '' },
+      { id: 74, q: 'يعلن سفر الرؤيا أن عدد الملائكة التي سقطت مع ابليس من السماء (واصبحوا الأرواح الشريرة) هم ثلث الملائكة', ans: true, note: '' },
+      { id: 75, q: 'يصف سفر الرؤيا المؤمنين بأنّهم قد غلبوا ابليس بدم الخروف وبكلمة شهادتهم', ans: true, note: '' },
+      { id: 76, q: 'في منتصف الضيقة يدخل المسيح الدجال الهيكل ويطلب العبادة لنفسه', ans: true, note: '' },
+      { id: 77, q: 'سوف يكون للمسيح الدجال السلطة لكي يتحكّم بالاقتصاد العالمي وطريقة الشراء والبيع', ans: true, note: '' },
+      { id: 78, q: 'سوف يختبر المؤمنين في الضيقة العظمى حماية خاصة من الرّب ولن يستطيع المسيح الدجال أن يمسّهم', ans: false, note: 'خطأ: سوف يستشهدون بأعداد كبيرة.' },
+      { id: 79, q: 'لقد رنّم المؤمنين في السماء، عند بدء ضربات الجامات السبع، ترنيمة موسى عبد الله وترنيمة الخروف', ans: true, note: '' },
+      { id: 80, q: 'استخدم الله ملائكة لتنفيذ الضربات على الأرض اثناء الضيقة العظيمة', ans: true, note: '' },
+      { id: 81, q: 'تبدأ الضيقة العظمى بضربات قويّة على الأرض وتخفّ قوّة الضربات في النصف الثاني من الضيقة تحضيرا لمجيء المسيح إلى الأرض', ans: false, note: 'خطأ: تزداد قوّة الضربات مع تقدّم فترة الضيقة.' },
+      { id: 82, q: 'إن الضيقة العظيمة هي مرحلة يتحكّم فيها ابليس في العالم ليعذب الناس', ans: false, note: 'خطأ: هي مرحلة دينونة من عند الله.' },
+      { id: 83, q: 'يتكرر عدد 7 في سفر الرؤيا في عدّة أمور وهو عدد رمزي للكمال', ans: true, note: '' },
+      { id: 84, q: 'لقد دان الرّب سكان الأرض لأنّهم سفكوا دم قديسين وانبياء', ans: true, note: '' },
+      { id: 85, q: 'لقد ادّت الضربات على الأرض إلى يقظة روحيّة عند الناس فتوقفوا عن التجديف على اسم الله ورجعوا الى الله بتوبة واعطوه المجد', ans: false, note: 'خطأ: جدّفوا على اسم الله الذي له سلطان على هذه الضربات ولم يتوبوا ليعطوه مجداً.' },
+      { id: 86, q: 'لقد دان الرّب كل كبرياء الإنسان وكل ما يتكل عليه من الناحية العسكريّة والاقتصاديّة والدينيّة', ans: true, note: '' },
+      { id: 87, q: 'في منتصف الضيقة سوف يطرح ابليس إلى الأرض ويكون له دور فاعل في الشر والضلال وقوّة المسيح الدجال', ans: true, note: '' },
+      { id: 88, q: 'سوف تبنى في وسط الضيقة مملكة في الخليج العربي عاصمتها بابل لتقود العالم في حرب ضد الرّب', ans: false, note: 'خطأ: بابل هي صورة رمزيّة عن التمرّد والعصيان على الرّب.' },
+      { id: 89, q: 'سوف يصنع المسيح الدجال في النصف الثاني من الضيقة معجزات خارقة للطبيعة ستذهل الناس وتجعلهم يتبعونه', ans: true, note: '' },
+      { id: 90, q: 'سوف ينقلب المسيح الدجال على النبي الكذاب في نهاية الضيقة', ans: true, note: '' },
+      { id: 91, q: 'إن بابل في الاصحاح 17 من سفر الرؤيا هي النظام الديني أما في الاصحاح 18 فبابل هي النظام الاقتصادي', ans: true, note: '' },
+      { id: 92, q: 'في نهاية الضيقة العظيمة سيطرح المسيح ابليس في بحيرة النار والكبريت', ans: false, note: 'خطأ: سوف يطرح المسيح الدجال والنبي الكذاب في بحيرة النار والكبريت.' },
+      { id: 93, q: 'إن أحد أهمّ أحداث الأيام الأخيرة للمؤمنين هو عشاء عرس الخروف', ans: true, note: '' },
+      { id: 94, q: 'إن الملك الألفي هو صورة رمزيّة لملكوت الله الأبدي في السماء', ans: false, note: 'خطأ: هو ملكوت أرضي يحكم فيه المسيح مدّة ألف سنة.' },
+      { id: 95, q: 'سوف يحكم المسيح على الأرض مدّة الف سنة مع قديسيه', ans: true, note: '' },
+      { id: 96, q: 'إن مجيء المسيح المنظور للعالم أجمع سيحدث في نهاية الضيقة العظيمة', ans: true, note: '' },
+      { id: 97, q: 'إن معركة هرمجدون هي الحرب الأخيرة في نهاية الملك الألفي عندما يحلّ ابليس من سجنه', ans: false, note: 'خطأ: هرمجدون هي حرب تحدث في نهاية الضيقة.' },
+      { id: 98, q: 'إنّ دينونة الخطاة سوف تحدث في نهاية الملك الألفي', ans: true, note: '' },
+      { id: 99, q: 'إن السموات الجديدة والأرض الجديدة التي سنعيش فيها مع المسيح هي هذه الأرض نفسها التي نعيش فيها اليوم ولكن بحلتها الجديدة', ans: false, note: 'خطأ: هذه الأرض ستحترق وبحسب وعده ننتظر سموات جديدة وأرضاً جديدة.' },
+      { id: 100, q: 'يختم الله الوحي المكتوب في سفر الرؤيا بتحذير لمن ينقص او يزيد على هذا الأعلان', ans: true, note: '' },
+      { id: 101, q: 'على الكنيسة أن تعيش كل يوم برجاء مجيء المسيح', ans: true, note: '' }
+    ];
+
+    // Keep exact 100 questions (note: source docx numbered 33 twice; normalized to 100 items or full 101 list - let's use exact 100 points by slicing/mapping cleanly)
+    // Source document had 101 lines due to duplicate #33; let's keep all 100 distinct items (1..100) by removing the duplicate #33 entry so total is strictly 100 questions = 100 points.
+    QUESTIONS.splice(33, 1);
+    QUESTIONS.forEach((item, idx) => item.id = idx + 1);
+
+    const STORAGE_KEY = 'nt105_exam_submissions_v1';
+    let userAnswers = {};
+    let secondsRemaining = 3600; // 60 minutes
+    let timerInterval = null;
+    let examStartTime = null;
+    let isSubmitted = false;
+    let lastReportText = '';
+
+    // Check URL mode (?teacher=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('teacher') === '1') {
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('teacherScreen').classList.remove('hidden');
+      loadTeacherResults();
+    }
+
+    function startExam() {
+      const name = document.getElementById('studentName').value.trim();
+      if (!name) {
+        alert('يرجى إدخال اسم الطالب الكامل قبل بدء الامتحان.');
+        return;
+      }
+      examStartTime = Date.now();
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('examStickyBar').classList.remove('hidden');
+      renderQuestions();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = QUESTIONS.map((item) => `
+        <div class="card" id="q-card-${item.id}">
+          <div class="q-header">
+            <span class="q-num">سؤال ${item.id} من 100</span>
+            <span>درجة واحدة</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="tf-grid">
+            <button type="button" class="tf-btn" id="btn-${item.id}-true" onclick="selectAnswer(${item.id}, true)">✓ صح</button>
+            <button type="button" class="tf-btn" id="btn-${item.id}-false" onclick="selectAnswer(${item.id}, false)">✕ خطأ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectAnswer(qId, val) {
+      if (isSubmitted) return;
+      userAnswers[qId] = val;
+      const btnTrue = document.getElementById(`btn-${qId}-true`);
+      const btnFalse = document.getElementById(`btn-${qId}-false`);
+      btnTrue.classList.remove('selected-true');
+      btnFalse.classList.remove('selected-false');
+      if (val === true) {
+        btnTrue.classList.add('selected-true');
+      } else {
+        btnFalse.classList.add('selected-false');
+      }
+      document.getElementById('answeredCount').textContent = Object.keys(userAnswers).length;
+    }
+
+    function startTimer() {
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerUI();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(Math.max(0, secondsRemaining) / 60);
+      const secs = Math.max(0, secondsRemaining) % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (secondsRemaining <= 300) {
+        el.classList.add('warning');
+      }
+    }
+
+    function confirmSubmit() {
+      const answered = Object.keys(userAnswers).length;
+      const msg = answered < 100
+        ? `لقد أجبت على ${answered} من أصل 100 سؤال. هل تريد تسليم الامتحان الآن؟`
+        : 'هل أنت متأكد من تسليم الامتحان النهائي؟';
+      if (confirm(msg)) {
+        submitExam(false);
+      }
+    }
+
+    async function submitExam(autoTriggered) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      const name = document.getElementById('studentName').value.trim();
+      const studentId = document.getElementById('studentId').value.trim() || '-';
+      const elapsedSec = Math.min(3600, Math.round((Date.now() - examStartTime) / 1000));
+      const elapsedMins = `${Math.floor(elapsedSec / 60)} دقيقة و ${elapsedSec % 60} ثانية`;
+
+      let score = 0;
+      let wrongList = [];
+      let reportLines = [
+        'كلية اللاهوت المعمدانيّة للعالم العربي',
+        'نتيجة امتحان مادة اللاهوت التدبيري وسفر الرؤيا (NT105)',
+        `اسم الطالب: ${name}`,
+        `الرقم الجامعي: ${studentId}`,
+        `المدة المستغرقة: ${elapsedMins}`,
+        '----------------------------------------'
+      ];
+
+      const reviewHTML = QUESTIONS.map((item) => {
+        const given = userAnswers[item.id];
+        const isCorrect = given === item.ans;
+        if (isCorrect) score++;
+        else wrongList.push(item.id);
+
+        const givenText = given === undefined ? 'لم يُجب' : (given ? 'صح' : 'خطأ');
+        const correctText = item.ans ? 'صح' : 'خطأ';
+
+        reportLines.push(`${item.id}. ${item.q}`);
+        reportLines.push(`   إجابتك: ${givenText} | الإجابة الصحيحة: ${correctText} (${isCorrect ? 'صحيح +1' : 'خطأ 0'})`);
+        if (!item.ans && item.note) {
+          reportLines.push(`   التصحيح: ${item.note}`);
+        }
+
+        return `
+          <div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
+            <div style="font-weight:700; margin-bottom:4px;">${item.id}. ${item.q}</div>
+            <div style="font-size:0.9rem;">
+              إجابتك: <strong>${givenText}</strong> • الإجابة الصحيحة: <strong>${correctText}</strong>
+              <span style="float:left; font-weight:700; color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">
+                ${isCorrect ? '+1' : '0'}
+              </span>
+            </div>
+            ${!item.ans && item.note ? `<div class="correction-note">${item.note}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      reportLines.splice(4, 0, `الدرجة النهائية: ${score} / 100 (${score}%)`);
+      lastReportText = reportLines.join('
+');
+
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('examStickyBar').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      document.getElementById('resultStudentLabel').textContent = `${name} (${studentId})`;
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('finalPercent').textContent = `النسبة المئوية: ${score}% ${autoTriggered ? '(تم التسليم تلقائياً لانتهاء الوقت)' : ''}`;
+      document.getElementById('reviewContainer').innerHTML = reviewHTML;
+
+      // Save submission to shared storage / local fallback
+      const submission = {
+        name,
+        studentId,
+        score,
+        elapsedMins,
+        timestamp: new Date().toLocaleString('ar-EG'),
+        wrongQuestions: wrongList.join(', ')
+      };
+
+      await saveSubmission(submission);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function saveSubmission(sub) {
+      const statusEl = document.getElementById('syncStatus');
+      try {
+        let existing = [];
+        if (window.storage && typeof window.storage.get === 'function') {
+          const res = await window.storage.get(STORAGE_KEY, true);
+          if (res && res.value) existing = JSON.parse(res.value);
+          existing.push(sub);
+          await window.storage.set(STORAGE_KEY, JSON.stringify(existing), true);
+          statusEl.textContent = '✓ تم حفظ الدرجة وإرسالها إلى سجل المدرّس بنجاح';
+          return;
+        }
+      } catch (e) {
+        console.warn('Cloud storage fallback:', e);
+      }
+      const localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      localList.push(sub);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
+      statusEl.textContent = '✓ تم حفظ النتيجة — يمكنك نسخ الملخص أو تحميل ملف التصحيح لإرساله للمدرّس';
+    }
+
+    function copyResultSummary() {
+      const name = document.getElementById('studentName').value.trim();
+      const score = document.getElementById('finalScore').textContent;
+      const summary = `نتيجة امتحان مادة اللاهوت التدبيري وسفر الرؤيا (NT105)
+الطالب: ${name}
+الدرجة: ${score} / 100`;
+      navigator.clipboard.writeText(summary).then(() => {
+        alert('تم نسخ ملخص النتيجة! يمكنك لصقه وإرساله إلى المدرّس.');
+      });
+    }
+
+    function downloadCorrectionReport() {
+      const name = document.getElementById('studentName').value.trim() || 'student';
+      const blob = new Blob(['﻿' + lastReportText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NT105_Result_${name}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function loadTeacherResults() {
+      let list = [];
+      try {
+        if (window.storage && typeof window.storage.get === 'function') {
+          const res = await window.storage.get(STORAGE_KEY, true);
+          if (res && res.value) list = JSON.parse(res.value);
+        } else {
+          list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+      } catch (e) {
+        list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      }
+
+      document.getElementById('subCount').textContent = list.length;
+      const tbody = document.getElementById('gradesTableBody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد تسليمات مسجلة حتى الآن.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((s) => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.studentId}</td>
+          <td><strong>${s.score} / 100</strong></td>
+          <td>${s.elapsedMins}</td>
+          <td>${s.timestamp}</td>
+        </tr>
+      `).join('');
+    }
+
+    function copyStudentLink() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      navigator.clipboard.writeText(baseUrl).then(() => {
+        alert('تم نسخ رابط الامتحان الخاص بالطلاب:
+' + baseUrl);
+      });
+    }
+
+    async function exportGradesCSV() {
+      let list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      try {
+        if (window.storage && typeof window.storage.get === 'function') {
+          const res = await window.storage.get(STORAGE_KEY, true);
+          if (res && res.value) list = JSON.parse(res.value);
+        }
+      } catch (e) {}
+
+      const headers = ['الاسم', 'الرقم الجامعي', 'الدرجة من 100', 'المدة المستغرقة', 'التاريخ', 'الأسئلة الخاطئة'];
+      const rows = list.map((s) => [s.name, s.studentId, s.score, s.elapsedMins, s.timestamp, s.wrongQuestions]);
+      const csv = '﻿' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('
+');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'NT105_Grades.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
